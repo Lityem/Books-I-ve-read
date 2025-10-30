@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Books I've Read</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1020;
+      --panel:#0f162e;
+      --text:#e6e9ef;
+      --muted:#a7b0bd;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --radius:20px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial;
+      background: radial-gradient(1200px 600px at 20% -10%, #182044 0, rgba(24,32,68,0) 60%), var(--bg);
+      color:var(--text);
+      min-height:100dvh;
+    }
+    header{ text-align:center; padding:clamp(24px,4vw,56px) 16px 8px; }
+    h1{ margin:0 0 6px; font-size:clamp(32px,6vw,58px); }
+    p.lead{ margin:0; color:var(--muted); font-size:clamp(15px,1.6vw,19px); }
+    .container{ max-width:1400px; margin:40px auto 100px; padding:0 24px 40px; }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+      gap:24px;
+    }
+
+    .card{
+      background:var(--panel);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:12px;
+      display:grid;
+      place-items:center;
+      transition:transform .2s ease, box-shadow .2s ease;
+      cursor:zoom-in;
+    }
+
+    .card:hover{
+      transform:scale(1.04);
+      box-shadow:0 18px 50px rgba(0,0,0,.55);
+    }
+
+    /* Default: Rotate all images 90° clockwise */
+    .card img{
+      width:100%;
+      height:420px;
+      object-fit:contain;
+      background:#0b0f22;
+      border-radius:calc(var(--radius) - 8px);
+      display:block;
+      transform: rotate(90deg);
+      transition: transform 0.3s ease;
+    }
+
+    /* Flip images 2 & 3 by 180° */
+    .card:nth-child(2) img,
+    .card:nth-child(3) img {
+      transform: rotate(180deg);
+    }
+
+    /* Keep image 26 normal (no rotation) */
+    .card:nth-child(26) img {
+      transform: rotate(0deg);
+    }
+
+    footer{ text-align:center; color:var(--muted); padding:40px 0 60px; font-size:15px; }
+
+    .lightbox{
+      position:fixed; inset:0; display:none;
+      align-items:center; justify-content:center;
+      background:rgba(0,0,0,.85); z-index:50; padding:24px;
+    }
+    .lightbox.open{ display:flex; }
+    .lightbox img{
+      max-width:min(1000px,92vw); max-height:90vh;
+      border-radius:14px; box-shadow:0 25px 70px rgba(0,0,0,.65);
+      transform: rotate(90deg);
+    }
+    .lightbox .hint{ position:fixed; bottom:18px; color:#e6e9ef; font-size:13px; opacity:.8; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Books I've Read</h1>
+  </header>
+
+  <main class="container">
+    <section class="grid" id="gallery">
+      <figure class="card"><img src="1.jpeg" alt="Book 1"></figure>
+      <figure class="card"><img src="2.jpeg" alt="Book 2"></figure>
+      <figure class="card"><img src="3.jpeg" alt="Book 3"></figure>
+      <figure class="card"><img src="4.jpeg" alt="Book 4"></figure>
+      <figure class="card"><img src="5.jpeg" alt="Book 5"></figure>
+      <figure class="card"><img src="6.jpeg" alt="Book 6"></figure>
+      <figure class="card"><img src="7.jpeg" alt="Book 7"></figure>
+      <figure class="card"><img src="8.jpeg" alt="Book 8"></figure>
+      <figure class="card"><img src="9.jpeg" alt="Book 9"></figure>
+      <figure class="card"><img src="10.jpeg" alt="Book 10"></figure>
+      <figure class="card"><img src="11.jpeg" alt="Book 11"></figure>
+      <figure class="card"><img src="12.jpeg" alt="Book 12"></figure>
+      <figure class="card"><img src="13.jpeg" alt="Book 13"></figure>
+      <figure class="card"><img src="14.jpeg" alt="Book 14"></figure>
+      <figure class="card"><img src="15.jpeg" alt="Book 15"></figure>
+      <figure class="card"><img src="16.jpeg" alt="Book 16"></figure>
+      <figure class="card"><img src="17.jpeg" alt="Book 17"></figure>
+      <figure class="card"><img src="18.jpeg" alt="Book 18"></figure>
+      <figure class="card"><img src="19.jpeg" alt="Book 19"></figure>
+      <figure class="card"><img src="20.jpeg" alt="Book 20"></figure>
+      <figure class="card"><img src="21.jpeg" alt="Book 21"></figure>
+      <figure class="card"><img src="22.jpeg" alt="Book 22"></figure>
+      <figure class="card"><img src="23.jpeg" alt="Book 23"></figure>
+      <figure class="card"><img src="24.jpeg" alt="Book 24"></figure>
+      <figure class="card"><img src="25.jpeg" alt="Book 25"></figure>
+      <figure class="card"><img src="26.jpeg" alt="Book 26"></figure>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox">
+    <img id="lightbox-img" alt="Book cover preview" />
+  </div>
+
+
+  <script>
+    const gallery = document.getElementById('gallery');
+    const lightbox = document.getElementById('lightbox');
+    const lightImg  = document.getElementById('lightbox-img');
+
+    gallery.addEventListener('click', (e) => {
+      const img = e.target.closest('img');
+      if(!img) return;
+      lightImg.src = img.src;
+      lightbox.classList.add('open');
+    });
+
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+    window.addEventListener('keydown', (e) => { if(e.key === 'Escape') lightbox.classList.remove('open'); });
+  </script>
+</body>
+</html>
